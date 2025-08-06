@@ -1,0 +1,18 @@
+`timescale 1ns/1ps
+module tb_spi_master;
+    reg clk = 0, reset, start;
+    reg [3:0] data_in;
+    wire mosi, sclk, done;
+
+    spi_master uut(clk, reset, start, data_in, mosi, sclk, done);
+    always #5 clk = ~clk;
+
+    initial begin
+        $dumpfile("spi.vcd"); $dumpvars(0, tb_spi_master);
+        reset = 1; start = 0; data_in = 4'b1010; #10;
+        reset = 0; start = 1; #10;
+        start = 0;
+        #100;
+        $finish;
+    end
+endmodule
